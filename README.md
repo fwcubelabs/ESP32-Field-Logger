@@ -155,7 +155,7 @@ When **Program = `SAT`** and **Mode = `FM`**, typing any of these names (with or
 
 ## License and Credits
 
-**ESP32 FIELD LOGGER © 2026 by EA1FWG (FWCube Labs)**  
+**ESP32 FIELD LOGGER © 2026 by FWCube Labs**  
 Licensed under **CC BY-NC-ND 4.0**
 
 🌐 Visit us at: [www.fwcubelabs.radiogalena.es](https://www.fwcubelabs.radiogalena.es)

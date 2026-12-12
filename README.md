@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36266160/README.md)
+
 # 📡 ESP32 Field Logger (`ALFA_V_3`) - FWCube Labs
 
 An ultra-lightweight, standalone field logger based on the ESP32, specifically designed for ham radio operators doing portable activations (**POTA**, **SOTA**, and **Satellite**).

@@ -9,7 +9,7 @@ This firmware lets you log contacts in a 100% offline environment using your sma
 
 ---
 
-## ✨ Main Features (`ALFA_V_3`)
+## Main Features (`ALFA_V_3`)
 
 * **Dual Operating Modes:**
   * **Online (STA):** Connects automatically to your strongest known WiFi (`WiFiMulti`), starts mDNS (`http://logger.local`), and syncs UTC time via NTP.
@@ -37,7 +37,7 @@ This firmware lets you log contacts in a 100% offline environment using your sma
 
 ---
 
-## 📦 Folder Structure (`ALFA_V_3/`)
+## Folder Structure (`ALFA_V_3/`)
 
 ```text
 ALFA_V_3/
@@ -53,7 +53,7 @@ ALFA_V_3/
 
 ---
 
-## 🛠️ 1. Requirements & Flashing (Arduino IDE)
+## 1. Requirements & Flashing (Arduino IDE)
 
 * **Board:** Any standard ESP32 board (tested on **ESP32-D0WD-V3 / ESP32 Dev Module**).
 * **Board Package:** **ESP32 Arduino Core 3.x** (tested on `3.3.12`).
@@ -62,7 +62,7 @@ ALFA_V_3/
 
 ---
 
-## ⚙️ 2. Pre-Flight Configuration
+## 2. Pre-Flight Configuration
 
 Before flashing, open `ALFA_V_3.ino` and customize your Wavelog and default WiFi settings:
 
@@ -85,7 +85,7 @@ wifiMulti.addAP("YOUR_WIFI_SSID", "YOUR_WIFI_PASSWORD"); // Change this to your 
 
 ---
 
-## 🔑 3. Setting Up the Wavelog API & Grid Sync
+## 3. Setting Up the Wavelog API & Grid Sync
 
 1. Log into your **Wavelog** account.
 2. Go to **Admin → API**.
@@ -99,7 +99,7 @@ When online (or using cached profiles offline), `ALFA_V_3` queries `/station_inf
 
 ---
 
-## 💻 4. Web Interface Guide
+## 4. Web Interface Guide
 
 * **Online Mode:** Connect to `http://logger.local` (or check the IP printed in the Serial Monitor at `115200` baud).
 * **Offline Mode:** Connect your phone/PC to the **`POTA_LOGGER`** WiFi network. A captive portal will open automatically, or navigate to `http://logger.local` / `http://192.168.4.1`.
@@ -137,7 +137,7 @@ When **Program = `SAT`** and **Mode = `FM`**, typing any of these names (with or
 > [!TIP]
 > When **Mode = `SSB`**, TX and RX frequencies are cleared automatically so you can enter linear transponder frequencies manually.
 
-### 📡 Data Management
+### Data Management
 * **Edit / Delete QSOs:** If a QSO is still `⏳ Queued`, editing or deleting it updates both `/log.adi` and `/queue.adi`. If it was already uploaded (`✓ Wavelog`), changes apply locally to `/log.adi` (Wavelog's `/api/qso` endpoint only supports inserting QSOs, so remember to update/delete it in Wavelog as well).
 * **Download ADIF Log:** Exports `/log.adi` (`FWCUBE_pota_log.adi`) with ADIF 3.1.4 headers.
 * **Sync Offline QSOs:** Manually triggers queue synchronization with Wavelog.
@@ -145,7 +145,7 @@ When **Program = `SAT`** and **Mode = `FM`**, typing any of these names (with or
 
 ---
 
-## ⚡ 5. Performance & Customizing the Web UI
+## 5. Performance & Customizing the Web UI
 
 * **Gzip Web UI (`web_ui.h`):** Serving pre-compressed Gzip HTML (`~17 KB` vs `~72 KB` raw) saves ~55 KB of flash and speeds up loading over SoftAP.
 * **Low Latency:** `WiFi.setSleep(false)` and `server.enableDelay(false)` (`TCP_NODELAY`) combined with RAM-cached counters (`cachedLogCount`, `cachedQueueCount`), chunked `/getlog` streaming, and non-blocking LED feedback keep `POST /log` around **~35 ms** with **~190 KB** free heap.
@@ -153,7 +153,7 @@ When **Program = `SAT`** and **Mode = `FM`**, typing any of these names (with or
 
 ---
 
-## 📄 License and Credits
+## License and Credits
 
 **ESP32 FIELD LOGGER © 2026 by EA1FWG (FWCube Labs)**  
 Licensed under **CC BY-NC-ND 4.0**
